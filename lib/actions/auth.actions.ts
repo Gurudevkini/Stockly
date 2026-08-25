@@ -16,9 +16,10 @@ export const signUpWithEmail = async ({ email, password, fullName, country, inve
         }
 
         return { success: true, data: response }
-    } catch (e) {
+    } catch (e: any) {
         console.log('Sign up failed', e)
-        return { success: false, error: 'Sign up failed' }
+        const errorMessage = e?.body?.message || e?.message || 'Sign up failed'
+        return { success: false, error: errorMessage }
     }
 }
 
@@ -27,17 +28,19 @@ export const signInWithEmail = async ({ email, password }: SignInFormData) => {
         const response = await auth.api.signInEmail({ body: { email, password } })
 
         return { success: true, data: response }
-    } catch (e) {
+    } catch (e: any) {
         console.log('Sign in failed', e)
-        return { success: false, error: 'Sign in failed' }
+        const errorMessage = e?.body?.message || e?.message || 'Sign in failed'
+        return { success: false, error: errorMessage }
     }
 }
 
 export const signOut = async () => {
     try {
         await auth.api.signOut({ headers: await headers() });
-    } catch (e) {
+    } catch (e: any) {
         console.log('Sign out failed', e)
-        return { success: false, error: 'Sign out failed' }
+        const errorMessage = e?.body?.message || e?.message || 'Sign out failed'
+        return { success: false, error: errorMessage }
     }
 }
