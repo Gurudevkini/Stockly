@@ -44,3 +44,14 @@ export const signOut = async () => {
         return { success: false, error: errorMessage }
     }
 }
+
+export const updateUserName = async (name: string) => {
+    try {
+        await auth.api.updateUser({ body: { name }, headers: await headers() });
+        return { success: true }
+    } catch (e: any) {
+        console.log('Update user failed', e)
+        const errorMessage = e?.body?.message || e?.message || 'Failed to update user name'
+        return { success: false, error: errorMessage }
+    }
+}
